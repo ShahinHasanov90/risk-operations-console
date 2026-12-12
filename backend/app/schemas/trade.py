@@ -96,6 +96,10 @@ class RiskScoreRead(RiskScoreBase):
     scored_at: datetime
 
 
+# TradeDeclarationDetail refers to RiskScoreRead before it is defined.
+TradeDeclarationDetail.model_rebuild()
+
+
 # ---------------------------------------------------------------------------
 # Analytics Response Schemas
 # ---------------------------------------------------------------------------

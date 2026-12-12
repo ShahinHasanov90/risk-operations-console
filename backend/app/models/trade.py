@@ -12,8 +12,8 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    Uuid,
 )
-from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -26,7 +26,7 @@ class Importer(Base):
     __tablename__ = "importers"
 
     id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+        Uuid(), primary_key=True, default=uuid.uuid4
     )
     name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     tax_id: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
@@ -60,13 +60,13 @@ class TradeDeclaration(Base):
     __tablename__ = "trade_declarations"
 
     id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+        Uuid(), primary_key=True, default=uuid.uuid4
     )
     declaration_number: Mapped[str] = mapped_column(
         String(30), unique=True, nullable=False
     )
     importer_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("importers.id"), nullable=False
+        Uuid(), ForeignKey("importers.id"), nullable=False
     )
     declaration_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
     direction: Mapped[str] = mapped_column(
@@ -112,10 +112,10 @@ class RiskScore(Base):
     __tablename__ = "risk_scores"
 
     id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+        Uuid(), primary_key=True, default=uuid.uuid4
     )
     declaration_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("trade_declarations.id"), nullable=False
+        Uuid(), ForeignKey("trade_declarations.id"), nullable=False
     )
     score: Mapped[float] = mapped_column(Float, nullable=False)
     risk_category: Mapped[str] = mapped_column(String(30), nullable=False, index=True)

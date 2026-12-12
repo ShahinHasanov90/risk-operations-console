@@ -2,8 +2,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, ConfigDict
-
+from pydantic import BaseModel, ConfigDict, Field
 
 # ---------------------------------------------------------------------------
 # Importer
@@ -95,6 +94,10 @@ class RiskScoreRead(RiskScoreBase):
     id: UUID
     declaration_id: UUID
     scored_at: datetime
+
+
+# TradeDeclarationDetail refers to RiskScoreRead before it is defined.
+TradeDeclarationDetail.model_rebuild()
 
 
 # ---------------------------------------------------------------------------

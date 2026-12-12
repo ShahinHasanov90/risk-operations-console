@@ -2,16 +2,17 @@ from datetime import date
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
-from app.main import get_db
-from app.models.trade import TradeDeclaration, Importer
+from app.db import get_db
+from app.models.trade import Importer, TradeDeclaration
 from app.schemas.trade import (
-    TradeDeclarationCreate,
-    TradeDeclarationRead,
-    TradeDeclarationDetail,
     PaginatedResponse,
+    TradeDeclarationCreate,
+    TradeDeclarationDetail,
+    TradeDeclarationRead,
 )
 
 router = APIRouter()
@@ -107,7 +108,12 @@ async def get_declaration(
 ):
     """Retrieve a single trade declaration with its importer and risk scores."""
     result = await db.execute(
-        select(TradeDeclaration).where(TradeDeclaration.id == declaration_id)
+        select(TradeDeclaration)
+        .where(TradeDeclaration.id == declaration_id)
+        .options(
+            selectinload(TradeDeclaration.importer),
+            selectinload(TradeDeclaration.risk_scores),
+        )
     )
     declaration = result.scalar_one_or_none()
 

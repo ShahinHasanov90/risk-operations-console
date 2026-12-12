@@ -6,14 +6,13 @@ Keeps route handlers thin and focused on HTTP concerns.
 """
 
 from datetime import date, timedelta
-from uuid import UUID
 
 import redis.asyncio as aioredis
-from sqlalchemy import select, func
+from sqlalchemy import Integer, cast, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.models.trade import TradeDeclaration, RiskScore, Importer
+from app.models.trade import RiskScore, TradeDeclaration
 
 settings = get_settings()
 
@@ -182,9 +181,7 @@ async def get_corridor_summary(
             func.sum(TradeDeclaration.declared_value).label("total_value"),
             func.sum(TradeDeclaration.weight_kg).label("total_weight"),
             func.avg(avg_risk).label("avg_risk_score"),
-            func.sum(
-                func.cast(TradeDeclaration.is_flagged, type_=func.integer if hasattr(func, 'integer') else None)
-            ).label("flagged_count"),
+            func.sum(cast(TradeDeclaration.is_flagged, Integer)).label("flagged_count"),
         )
         .group_by(
             TradeDeclaration.origin_country,
@@ -209,8 +206,9 @@ async def get_corridor_summary(
             "total_value": float(row.total_value or 0),
             "total_weight": float(row.total_weight or 0),
             "avg_risk_score": round(float(row.avg_risk_score), 2)
-            if row.avg_risk_score
+            if row.avg_risk_score is not None
             else None,
+            "flagged_count": int(row.flagged_count or 0),
         }
         for row in rows
     ]

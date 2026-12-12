@@ -2,19 +2,15 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
-from app.config import get_settings
-from app.api.trades import router as trades_router
 from app.api.analytics import router as analytics_router
 from app.api.risk import router as risk_router
+from app.api.trades import router as trades_router
+from app.config import get_settings
+from app.db import engine
 from app.models import Base
 
 settings = get_settings()
-
-engine = create_async_engine(settings.database_url, echo=settings.debug, pool_size=20, max_overflow=10)
-async_session = async_sessionmaker(engine, expire_on_commit=False)
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -41,15 +37,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-async def get_db():
-    """Dependency that provides an async database session."""
-    async with async_session() as session:
-        try:
-            yield session
-        finally:
-            await session.close()
 
 
 app.include_router(trades_router, prefix="/api/v1/trades", tags=["Trades"])

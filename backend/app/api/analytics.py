@@ -1,20 +1,20 @@
 from datetime import date
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import select, func, case, extract
+from sqlalchemy import case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.main import get_db
-from app.models.trade import TradeDeclaration, RiskScore, Importer
+from app.db import get_db
+from app.models.trade import Importer, RiskScore, TradeDeclaration
 from app.schemas.trade import (
+    AnomalyItem,
+    AnomalyResponse,
+    HSBreakdownItem,
+    HSBreakdownResponse,
+    TopTrader,
+    TopTradersResponse,
     TradeVolumeResponse,
     VolumePoint,
-    TopTradersResponse,
-    TopTrader,
-    HSBreakdownResponse,
-    HSBreakdownItem,
-    AnomalyResponse,
-    AnomalyItem,
 )
 
 router = APIRouter()

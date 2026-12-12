@@ -1,0 +1,7 @@
+target-version = "py310"
+line-length = 110
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+# FastAPI's Depends()/Query() in defaults is the framework idiom.
+ignore = ["B008"]

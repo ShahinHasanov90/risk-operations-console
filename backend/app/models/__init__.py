@@ -5,4 +5,4 @@ class Base(DeclarativeBase):
     pass
 
 
-from app.models.trade import TradeDeclaration, RiskScore, Importer  # noqa: E402, F401
+from app.models.trade import Importer, RiskScore, TradeDeclaration  # noqa: E402, F401

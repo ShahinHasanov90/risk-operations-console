@@ -2,18 +2,18 @@ from datetime import date
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.main import get_db
-from app.models.trade import TradeDeclaration, RiskScore
+from app.db import get_db
+from app.models.trade import RiskScore, TradeDeclaration
 from app.schemas.trade import (
+    HeatmapCell,
+    RiskDistributionBucket,
+    RiskDistributionResponse,
+    RiskHeatmapResponse,
     RiskScoreCreate,
     RiskScoreRead,
-    RiskHeatmapResponse,
-    HeatmapCell,
-    RiskDistributionResponse,
-    RiskDistributionBucket,
 )
 
 router = APIRouter()

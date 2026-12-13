@@ -72,7 +72,7 @@ function App() {
               element={
                 <div style={{ color: "#e0e0e0" }}>
                   <h2>Trade Declarations</h2>
-                  <p>Searchable, filterable list of customs declarations.</p>
+                  <p>Searchable, filterable list of import declarations.</p>
                 </div>
               }
             />

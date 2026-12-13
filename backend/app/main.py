@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
-    description="REST API for customs trade analytics, risk scoring, and anomaly detection.",
+    description="REST API for trade analytics, risk scoring, and anomaly detection.",
     lifespan=lifespan,
     docs_url="/docs",
     redoc_url="/redoc",

@@ -9,7 +9,7 @@
 
 ## Overview
 
-Interactive analytics dashboard for customs trade data. Built with a **FastAPI** backend and **React** frontend, the platform delivers real-time charts, risk heatmaps, and drill-down analysis for trade compliance teams. Designed to surface anomalies in import/export declarations, highlight high-risk corridors, and provide actionable intelligence on trade patterns.
+Interactive analytics dashboard for trade data. Built with a **FastAPI** backend and **React** frontend, the platform delivers real-time charts, risk heatmaps, and drill-down analysis for trade compliance teams. Designed to surface anomalies in import/export declarations, highlight high-risk corridors, and provide actionable intelligence on trade patterns.
 
 ## Screenshots
 

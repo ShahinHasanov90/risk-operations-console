@@ -56,7 +56,7 @@ class Importer(Base):
 
 
 class TradeDeclaration(Base):
-    """Single customs trade declaration record."""
+    """Single trade declaration record."""
 
     __tablename__ = "trade_declarations"
 
